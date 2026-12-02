@@ -1,0 +1,41 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	analizar(analizar)
+	resolver(resolver)
+	ejemplos(ejemplos)
+	recuperar_maridajes(recuperar_maridajes)
+	recuperar_ficha(recuperar_ficha)
+	recuperar_receta(recuperar_receta)
+	generar(generar)
+	comparativa(comparativa)
+	otro(otro)
+	traducir(traducir)
+	finalizar(finalizar)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> analizar;
+	analizar --> resolver;
+	comparativa -.-> finalizar;
+	comparativa -.-> traducir;
+	ejemplos -.-> comparativa;
+	ejemplos -.-> otro;
+	ejemplos -.-> recuperar_ficha;
+	ejemplos -.-> recuperar_maridajes;
+	ejemplos -.-> recuperar_receta;
+	generar -.-> finalizar;
+	generar -.-> traducir;
+	otro -.-> finalizar;
+	otro -.-> traducir;
+	recuperar_ficha --> generar;
+	recuperar_maridajes --> generar;
+	recuperar_receta --> generar;
+	resolver --> ejemplos;
+	traducir --> finalizar;
+	finalizar --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

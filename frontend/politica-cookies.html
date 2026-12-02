@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="icon" type="image/svg+xml" href="copa-sherry.svg" />
+
+  <title>Política de cookies | Ana Solera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fafaf8;
+      --card: #ffffff;
+      --text: #2d2d2a;
+      --muted: #666;
+      --albero: #c5a059;
+      --line: #e8e2d4;
+      --shadow: 0 10px 30px rgba(0,0,0,0.08);
+      --radius: 18px;
+      --font-serif: 'Playfair Display', serif;
+      --font-sans: 'Lato', sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Contenedor principal centrado */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 20px 64px;
+    }
+
+    header {
+      padding: 20px 0;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .hero, .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+
+    h1, h2 {
+      font-family: var(--font-serif);
+      margin: 0 0 16px 0;
+      color: var(--text);
+    }
+
+    h1 { font-size: 34px; border-bottom: 2px solid var(--albero); display: inline-block; padding-bottom: 8px; margin-bottom: 24px; }
+    h2 { font-size: 24px; color: var(--text); }
+
+    p, li {
+      font-size: 16px;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Grid de Badges */
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .badge {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      background: #fdfdfb;
+    }
+
+    .badge strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--albero);
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      padding: 12px 24px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary { background: var(--albero); color: white; }
+    .btn-secondary { background: #f3efe0; color: var(--text); }
+    .btn-ghost { background: white; color: var(--text); border-color: #d7d7d7; }
+    .btn-ghost:hover { background: #f9f9f9; }
+
+    ul { margin: 0 0 0 20px; padding: 0; }
+    ul li { margin-bottom: 8px; }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 700px) {
+      h1 { font-size: 28px; }
+      .hero, .card { padding: 24px; }
+      .actions { flex-direction: column; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    
+    <header>
+      <a href="index.html" class="btn btn-ghost">← Volver al inicio</a>
+    </header>
+
+    <section class="card hero">
+      <h1>Política de cookies</h1>
+      <p>
+        En esta página te explicamos qué tecnologías utilizamos en este sitio, con qué finalidad,
+        cómo puedes gestionar su uso y cómo modificar tus preferencias según la normativa vigente de protección de datos.
+      </p>
+      <p class="muted">
+        <strong>Última actualización:</strong> 23/04/2026<br>
+        <strong>Responsable:</strong> Universidad de Cádiz (UCA) · <strong>Contacto:</strong> juanpedro.romerorodriguez@alum.uca.es
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Google Analytics, Google Signals y n8n</h2>
+      <p>
+        Este sitio utiliza <strong>Google Analytics 4</strong>, un servicio analítico de web prestado por Google Ireland Limited (y su matriz Google LLC, con sede central en 1600 Amphitheatre Parkway, Mountain View, California 94043, EE.UU.). 
+      </p>
+      <p>
+        La información que generan las cookies sobre su uso del sitio web será transmitida y archivada por Google. Si el usuario presta su consentimiento, puede habilitarse <strong>Google Signals</strong> para obtener información agregada sobre demografía, intereses y uso en distintos dispositivos.
+      </p>
+      <p>
+        Además, la medición complementaria mediante <strong>n8n</strong> solo se activa cuando el usuario ha prestado consentimiento analítico. Este sistema (Server-Side) envía eventos de uso de la Inteligencia Artificial desde nuestro servidor a Google Analytics, protegiendo su identidad y evitando el rastreo invasivo.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Finalidades del tratamiento</h2>
+      <ul>
+        <li>Garantizar que el asistente virtual responda correctamente y mantenga el contexto.</li>
+        <li>Analizar de forma anónima qué tipos de vinos o platos son los más consultados.</li>
+        <li>Mejorar la precisión de las recomendaciones de maridaje basadas en el uso real.</li>
+        <li>Obtener métricas de rendimiento del sistema mediante el Measurement Protocol (n8n).</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Base jurídica y consentimiento</h2>
+      <p>
+        El uso de cookies técnicas es necesario para el servicio. Para el resto de finalidades (analítica y marketing), 
+        solicitamos tu consentimiento explícito a través del banner de configuración. 
+      </p>
+      <p>
+        Implementamos <strong>Google Consent Mode v2</strong>, lo que significa que respetamos tu elección de privacidad 
+        incluso antes de que las etiquetas de Google se carguen.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Gestión de preferencias</h2>
+      <p>
+        Usted tiene el control total. Puede aceptar todas las cookies, rechazarlas o elegir específicamente cuáles permitir.
+      </p>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="open-cookie-settings">Configurar mis cookies</button>
+        <a href="index.html" class="btn btn-ghost">Volver al Chat</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Control del navegador</h2>
+      <p>
+        Además de nuestro panel, puedes restringir o bloquear las cookies en cualquier momento a través de la 
+        configuración de tu navegador (Chrome, Firefox, Safari, etc.).
+      </p>
+    </section>
+
+    <footer>
+      © 2026 Ana Solera · Universidad de Cádiz · Proyecto de Maridaje Inteligente
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("open-cookie-settings")?.addEventListener("click", function () {
+      // misma llave que definimos en script.js
+      localStorage.setItem("ana_solera_open_cookie_preferences_once", "1");
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>

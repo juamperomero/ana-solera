@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Gestión interna · Ana Solera</title>
+  <link rel="icon" type="image/svg+xml" href="copa-sherry.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fafaf8; --card:#fff; --text:#2d2d2a; --muted:#666;
+      --albero:#c5a059; --verde:#3D605D; --burdeos:#932142;
+      --line:#e8e2d4; --radius:16px; --shadow:0 10px 30px rgba(0,0,0,.08);
+      --sans:'Lato',sans-serif; --serif:'Playfair Display',serif;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.6}
+    .container{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+    h1,h2{font-family:var(--serif);margin:0 0 12px}
+    h1{font-size:30px;border-bottom:2px solid var(--albero);display:inline-block;padding-bottom:6px}
+    h2{font-size:22px;margin-top:0}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px;margin-bottom:22px}
+    label{display:block;font-weight:700;margin-bottom:6px}
+    input[type=text],input[type=password]{
+      width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;margin-bottom:12px
+    }
+    select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;margin-bottom:12px;background:#fff}
+    input[type=file]{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;margin-bottom:12px;background:#fff;font-family:inherit}
+    button{border:none;border-radius:10px;padding:12px 22px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;transition:opacity .2s,transform .1s}
+    button:active{transform:scale(.98)}
+    button:disabled{opacity:.5;cursor:not-allowed}
+    .btn-primary{background:var(--verde);color:#fff}
+    .btn-danger{background:var(--burdeos);color:#fff}
+    .btn-link{display:inline-block;background:#f3efe0;color:var(--text);text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:700;margin:6px 8px 6px 0}
+    .add-grid{display:flex;flex-wrap:wrap;gap:14px;margin-top:4px}
+    .add-pair{display:inline-flex;align-items:center;gap:6px}
+    .btn-download{
+      display:inline-flex;align-items:center;justify-content:center;
+      width:44px;height:44px;background:#eef4f3;color:var(--verde);
+      border-radius:10px;text-decoration:none;font-size:18px;font-weight:700;
+      border:1px solid var(--line);transition:background .2s;flex-shrink:0;
+    }
+    .btn-download:hover{background:#dcebe8}
+    .hidden{display:none}
+    .msg{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:14px}
+    .msg.ok{background:#e8f3ec;color:#1f6b3b;border:1px solid #bfe0cb}
+    .msg.err{background:#f8e6ea;color:#8a1b32;border:1px solid #e8bcc7}
+    .muted{color:var(--muted);font-size:13px}
+    .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <section id="login-view" class="card" style="max-width:420px;margin:80px auto;">
+      <h2>Acceso restringido</h2>
+      <p class="muted">Introduce la contraseña para acceder al panel de gestión.</p>
+      <input type="password" id="login-pass" placeholder="Contraseña" />
+      <button class="btn-primary" id="login-btn" style="width:100%">Entrar</button>
+      <div id="login-msg" class="msg err hidden"></div>
+    </section>
+
+    <main id="panel-view" class="hidden">
+      <div class="topbar">
+        <h1>Gestión del corpus</h1>
+        <button class="btn-link" id="logout-btn" style="margin:0">Salir</button>
+      </div>
+
+     <!-- 1. AÑADIR -->
+      <section class="card">
+        <h2>Añadir contenido (PDF)</h2>
+        <p class="muted">Selecciona la colección destino, sube el PDF estructurado y se indexará automáticamente en Qdrant.</p>
+        <label for="select-col-pdf">Colección destino</label>
+        <select id="select-col-pdf">
+          <option value="recetas">Recetas</option>
+          <option value="ficha_completa">Fichas de vino</option>
+          <option value="maridajes">Maridajes</option>
+        </select>
+        <label for="file-pdf">Archivo PDF (.pdf)</label>
+        <input type="file" id="file-pdf" accept="application/pdf,.pdf" />
+        <button class="btn-primary" id="up-pdf-btn" disabled>Subir e indexar PDF</button>
+        <div id="up-pdf-msg" class="msg hidden"></div>
+
+        <div class="add-grid" style="margin-top:16px;">
+          <a class="btn-link" href="plantillas/plantilla_recetas.docx" download>&#x2193; Plantilla Recetas</a>
+          <a class="btn-link" href="plantillas/plantilla_ficha_vinos.docx" download>&#x2193; Plantilla Fichas</a>
+          <a class="btn-link" href="plantillas/plantilla_maridajes.docx" download>&#x2193; Plantilla Maridajes</a>
+        </div>
+      </section>
+
+      <!-- 2. SUBIR IMAGEN -->
+      <section class="card">
+        <h2>Subir imagen de receta</h2>
+        <p class="muted">Primero sube el PDF de la receta (para que aparezca en la lista). Luego selecciona la receta y sube su foto en formato .jpg. El sistema la guardará con el nombre correcto automáticamente.</p>
+        <label for="select-receta-img">Receta</label>
+        <select id="select-receta-img">
+          <option value="">Cargando recetas...</option>
+        </select>
+        <label for="file-img">Imagen (.jpg)</label>
+        <input type="file" id="file-img" accept="image/jpeg,.jpg" />
+        <button class="btn-primary" id="up-img-btn" disabled>Subir imagen</button>
+        <div id="up-img-msg" class="msg hidden"></div>
+      </section>
+
+      <!-- 3. BORRAR RECETA -->
+      <section class="card">
+        <h2>Borrar receta</h2>
+        <p class="muted">Selecciona la receta que quieres borrar.</p>
+        <label for="select-receta">Receta</label>
+        <select id="select-receta">
+          <option value="">Cargando recetas...</option>
+        </select>
+        <button class="btn-danger" id="del-btn" disabled>Borrar receta seleccionada</button>
+        <div id="del-msg" class="msg hidden"></div>
+      </section>
+
+      <!-- 4. BORRAR COLECCION -->
+      <section class="card" style="border-color:#e8bcc7;">
+        <h2 style="color:var(--burdeos);">Borrar colección completa</h2>
+        <p class="muted">Borra una colección entera de Qdrant.</p>
+        <label for="select-coleccion">Colección</label>
+        <select id="select-coleccion">
+          <option value="">-- Selecciona colección --</option>
+          <option value="recetas">Recetas</option>
+          <option value="ficha_completa">Fichas de vino</option>
+          <option value="maridajes">Maridajes</option>
+        </select>
+        <button class="btn-danger" id="del-col-btn" disabled>Borrar colección completa</button>
+        <div id="del-col-msg" class="msg hidden"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const API_BASE_URL = window.ANA_API_URL || "http://localhost:8000";
+    let adminKey = "";
+    let recetas = [];
+
+    const loginView = document.getElementById("login-view");
+    const panelView = document.getElementById("panel-view");
+
+    document.getElementById("login-btn").addEventListener("click", doLogin);
+    document.getElementById("login-pass").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") doLogin();
+    });
+
+    async function doLogin() {
+      const pass = document.getElementById("login-pass").value;
+      const msg = document.getElementById("login-msg");
+      if (!pass) return;
+
+      try {
+        const resp = await fetch(`${API_BASE_URL}/admin/login`, {
+          method: "POST",
+          headers: { "X-Admin-Key": pass }
+        });
+        if (!resp.ok) throw new Error("Contraseña incorrecta.");
+        adminKey = pass;
+        msg.classList.add("hidden");
+        loginView.classList.add("hidden");
+        panelView.classList.remove("hidden");
+        await cargarRecetas();
+      } catch (err) {
+        msg.textContent = err.message;
+        msg.classList.remove("hidden");
+      }
+    }
+
+    document.getElementById("logout-btn").addEventListener("click", () => {
+      adminKey = "";
+      panelView.classList.add("hidden");
+      loginView.classList.remove("hidden");
+      document.getElementById("login-pass").value = "";
+    });
+
+    async function cargarRecetas() {
+      const selDel = document.getElementById("select-receta");
+      const selImg = document.getElementById("select-receta-img");
+      try {
+        const resp = await fetch(`${API_BASE_URL}/recetas`);
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        recetas = await resp.json();
+
+        const opciones = ['<option value="">-- Selecciona una receta --</option>']
+          .concat(recetas.map((r) => `<option value="${r.dish_key}">${r.titulo}</option>`))
+          .join("");
+
+        selDel.innerHTML = opciones;
+        selImg.innerHTML = opciones;
+      } catch (err) {
+        selDel.innerHTML = `<option value="">Error al cargar: ${err.message}</option>`;
+      }
+    }
+
+    // ---- 1. SUBIR PDF ----
+    document.getElementById("file-pdf").addEventListener("change", (e) => {
+      document.getElementById("up-pdf-btn").disabled = e.target.files.length === 0;
+    });
+
+    document.getElementById("up-pdf-btn").addEventListener("click", async () => {
+      const coleccion = document.getElementById("select-col-pdf").value;
+      const file = document.getElementById("file-pdf").files[0];
+      const msg = document.getElementById("up-pdf-msg");
+      if (!file) return;
+
+      msg.textContent = "Procesando e indexando PDF...";
+      msg.className = "msg";
+
+      const formData = new FormData();
+      formData.append("coleccion", coleccion);
+      formData.append("file", file);
+
+      try {
+        const resp = await fetch(`${API_BASE_URL}/admin/upload-pdf`, {
+          method: "POST",
+          headers: { "X-Admin-Key": adminKey },
+          body: formData
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.detail || "Error al indexar PDF");
+
+        msg.textContent = "OK - " + data.mensaje;
+        msg.className = "msg ok";
+        document.getElementById("file-pdf").value = "";
+        document.getElementById("up-pdf-btn").disabled = true;
+        if (coleccion === "recetas") await cargarRecetas();
+      } catch (err) {
+        msg.textContent = "Error - " + err.message;
+        msg.className = "msg err";
+      }
+    });
+
+    // ---- 2. SUBIR IMAGEN ----
+    function checkImgListo() {
+      const hayReceta = !!document.getElementById("select-receta-img").value;
+      const hayArchivo = document.getElementById("file-img").files.length > 0;
+      document.getElementById("up-img-btn").disabled = !(hayReceta && hayArchivo);
+    }
+    document.getElementById("select-receta-img").addEventListener("change", checkImgListo);
+    document.getElementById("file-img").addEventListener("change", checkImgListo);
+
+    document.getElementById("up-img-btn").addEventListener("click", async () => {
+      const dish_key = document.getElementById("select-receta-img").value;
+      const file = document.getElementById("file-img").files[0];
+      const msg = document.getElementById("up-img-msg");
+      if (!dish_key || !file) return;
+
+      msg.textContent = "Subiendo imagen...";
+      msg.className = "msg";
+
+      const formData = new FormData();
+      formData.append("dish_key", dish_key);
+      formData.append("file", file);
+
+      try {
+        const resp = await fetch(`${API_BASE_URL}/admin/upload-imagen`, {
+          method: "POST",
+          headers: { "X-Admin-Key": adminKey },
+          body: formData
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.detail || "Error al subir imagen");
+
+        msg.textContent = "OK - " + data.mensaje;
+        msg.className = "msg ok";
+        document.getElementById("file-img").value = "";
+        document.getElementById("up-img-btn").disabled = true;
+      } catch (err) {
+        msg.textContent = "Error - " + err.message;
+        msg.className = "msg err";
+      }
+    });
+
+    // ---- 3. BORRAR RECETA ----
+    document.getElementById("select-receta").addEventListener("change", (e) => {
+      document.getElementById("del-btn").disabled = !e.target.value;
+    });
+
+    document.getElementById("del-btn").addEventListener("click", async () => {
+      const sel = document.getElementById("select-receta");
+      const dish_key = sel.value;
+      if (!dish_key) return;
+      const nombreVisible = sel.options[sel.selectedIndex].textContent;
+      const msg = document.getElementById("del-msg");
+
+      if (!confirm(`¿Seguro que quieres borrar "${nombreVisible}"? Esta acción no se puede deshacer.`)) return;
+
+      msg.textContent = "Borrando...";
+      msg.className = "msg";
+      try {
+        const resp = await fetch(`${API_BASE_URL}/admin/recetas/${encodeURIComponent(dish_key)}`, {
+          method: "DELETE",
+          headers: { "X-Admin-Key": adminKey }
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.detail || "No se pudo borrar");
+
+        msg.textContent = "OK - " + data.mensaje;
+        msg.className = "msg ok";
+        await cargarRecetas();
+        document.getElementById("del-btn").disabled = true;
+      } catch (err) {
+        msg.textContent = "Error - " + err.message;
+        msg.className = "msg err";
+      }
+    });
+
+    // ---- 4. BORRAR COLECCIÓN ----
+    document.getElementById("select-coleccion").addEventListener("change", (e) => {
+      document.getElementById("del-col-btn").disabled = !e.target.value;
+    });
+
+    document.getElementById("del-col-btn").addEventListener("click", async () => {
+      const sel = document.getElementById("select-coleccion");
+      const coleccion = sel.value;
+      if (!coleccion) return;
+      const nombreVisible = sel.options[sel.selectedIndex].textContent;
+      const msg = document.getElementById("del-col-msg");
+
+      const confirmacion = prompt(`ATENCIÓN: esto borrará TODA la colección "${nombreVisible}".\n\nEscribe "${coleccion}" para confirmar:`);
+      if (confirmacion !== coleccion) {
+        msg.textContent = "Borrado cancelado.";
+        msg.className = "msg err";
+        return;
+      }
+
+      msg.textContent = "Borrando colección...";
+      msg.className = "msg";
+      try {
+        const resp = await fetch(`${API_BASE_URL}/admin/colecciones/${encodeURIComponent(coleccion)}`, {
+          method: "DELETE",
+          headers: { "X-Admin-Key": adminKey }
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.detail || "No se pudo borrar");
+
+        msg.textContent = "OK - " + data.mensaje;
+        msg.className = "msg ok";
+        await cargarRecetas();
+      } catch (err) {
+        msg.textContent = "Error - " + err.message;
+        msg.className = "msg err";
+      }
+    });
+  </script>
+</body>
+</html>

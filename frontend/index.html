@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+  <link rel="icon" type="image/svg+xml" href="copa-sherry.svg" />
+
+  <title>Ana Solera – Tu Maridaje Digital</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  
+
+</head>
+<body>
+
+  <section id="landing-screen" class="landing-container">
+    <nav class="top-nav">
+      <img src="copa-sherry.svg" alt="Logo Sherry" class="nav-logo-svg">
+      <span class="nav-brand">Maridaje UCA</span>
+    </nav>
+
+    <div class="landing-content">
+      <div class="hero-text">
+        <h1>Pregunta a Ana Solera</h1>
+        <p>TU SUMILLER  VIRTUAL DEL MARCO DE JEREZ</p>
+      </div>
+
+      <div class="prompt-card">
+        <textarea id="landing-input" placeholder="Pregunta sobre maridaje o vinos..."></textarea>
+        <div class="prompt-footer">
+          <button id="landing-send">PREGUNTAR</button>
+        </div>
+      </div>
+
+      <div class="suggestions-hero">
+        <p class="try-label">O prueba una de estas:</p>
+        <div class="chips-grid">
+          <button class="chip-premium" onclick="startChat('¿Qué marida con jamón ibérico?')">
+            <span class="material-icons-outlined icon">restaurant</span>
+            <span>Vino para Jamón</span>
+          </button>
+          <button class="chip-premium" onclick="startChat('¿Qué marida con Manzanilla?')">
+            <span class="material-icons-outlined icon">wine_bar</span>
+            <span>Maridaje Manzanilla</span>
+          </button>
+          <button class="chip-premium" onclick="window.location.href='recetario.html'">
+            <span class="material-icons-outlined icon">menu_book</span>
+            <span>Recetario</span>
+          </button>
+          <button class="chip-premium" onclick="startChat('¿Qué es el vino Amontillado?')">
+            <span class="material-icons-outlined icon">help_outline</span>
+            <span>¿Qué es Amontillado?</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="chat-screen" class="chat-container hidden">
+    <header class="chat-header">
+      <div class="header-wrapper"> 
+        <div class="header-left">
+          <img src="copa-sherry.svg" alt="Logo" class="logo-mini">
+          <div class="header-info">
+            <h2>Ana Solera</h2>
+          </div>
+        </div>
+        <button class="reset-btn" onclick="location.reload()" title="Reiniciar">⟳</button>
+      </div>
+    </header>
+
+    <main class="chat-area">
+      <div class="wrap">
+        <div id="messages" class="messages" aria-live="polite">
+          <div id="typing" class="typing hidden">
+            <img src="vino_carga.gif" alt="Cargando..." class="loading-gif">
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="chat-composer">
+      <div class="composer-inner">
+        <textarea id="chat-input" rows="1" placeholder="Escribe tu mensaje..."></textarea>
+        <button id="chat-send">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="chat-disclaimer">
+        Ana Solera es una IA y puede cometer errores.
+      </div>
+    </footer>
+  </section>
+  <div id="cookie-banner" class="cookie-banner hidden">
+    <div class="cookie-box">
+      <p class="cookie-title">Consentimiento para el uso de cookies</p>
+      <p class="cookie-text">
+        En este sitio se utilizan cookies de terceros (Google Analytics) que permiten cuantificar el número de usuarios de forma anónima y así analizar la utilización que hacen los usuarios de nuestro servicio. Asimismo, se utiliza la función Google Signals, que asocia información de visitas con cuentas de Google de usuarios que han dado su consentimiento para la personalización de anuncios. Esto permite obtener datos agregados sobre perfiles demográficos e intereses, así como el seguimiento de la actividad en diferentes dispositivos para mejorar la experiencia de navegación y ofrecer nuestros contenidos de manera óptima.
+      </p>
+      <p class="cookie-links">
+        <a href="politica-cookies.html">Política de cookies</a>
+        ·
+        <a href="politica-privacidad.html">Política de privacidad</a>
+      </p>
+      <div class="cookie-actions">
+        <button id="cookie-open-preferences" class="cookie-btn secondary">Administrar preferencias</button>
+        <button id="cookie-accept-all" class="cookie-btn primary">Aceptar</button>
+        <button id="cookie-reject-all" class="cookie-btn ghost">Rechazar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="cookie-preferences" class="cookie-modal hidden">
+    <div class="cookie-modal-box">
+      <div class="cookie-modal-header">
+        <h2>Preferencias de cookies y privacidad</h2>
+        <button id="cookie-close-preferences" class="cookie-close" aria-label="Cerrar">×</button>
+      </div>
+
+      <p class="cookie-modal-text">
+        Usted tiene el control de los datos. Obtenga más información sobre las cookies que utilizamos y elija cuáles permitir.
+      </p>
+
+      <div class="cookie-options">
+        <div class="cookie-option">
+          <label class="cookie-option-label">
+            <input type="checkbox" checked disabled />
+            <span>Obligatorio</span>
+          </label>
+          <p>Estas cookies son necesarias para que el sitio funcione correctamente.</p>
+        </div>
+
+        <div class="cookie-option">
+          <label class="cookie-option-label">
+            <input type="checkbox" id="consent-analytics" />
+            <span>Analítica</span>
+          </label>
+          <p>Permite medir el uso del sitio mediante Google Analytics.</p>
+        </div>
+
+        <div class="cookie-option">
+          <label class="cookie-option-label">
+            <input type="checkbox" id="consent-personalization" />
+            <span>Personalización</span>
+          </label>
+          <p>Permite recordar preferencias y personalizar la experiencia.</p>
+        </div>
+
+        <div class="cookie-option">
+          <label class="cookie-option-label">
+            <input type="checkbox" id="consent-marketing" />
+            <span>Marketing</span>
+          </label>
+          <p>Permite funciones publicitarias y señales asociadas a personalización, incluida la base necesaria para Google Signals.</p>
+        </div>
+      </div>
+
+      <div class="cookie-modal-actions">
+        <button id="cookie-modal-accept-all" class="cookie-btn primary">Aceptar todo</button>
+        <button id="cookie-modal-reject-all" class="cookie-btn ghost">Rechazar todo</button>
+        <button id="cookie-save-preferences" class="cookie-btn secondary">Guardar mis opciones</button>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

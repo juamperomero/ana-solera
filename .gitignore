@@ -1,0 +1,30 @@
+# Entorno y secretos
+.env
+*.pem
+*.key
+
+# Python y entornos virtuales
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Datos locales y volúmenes Docker
+qdrant_storage/
+redis_data/
+ollama_models/
+*.dump
+*.rdb
+
+# Material propietario del Consejo Regulador (mantener solo .gitkeep y ejemplos)
+datos/*.pdf
+frontend/plantillas/*.docx
+frontend/img_recetas/*.jpg
+frontend/img_recetas/*.png
+
+# Sistema operativo e IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

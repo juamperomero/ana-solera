@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="icon" type="image/svg+xml" href="copa-sherry.svg" />
+
+  <title>Política de Privacidad | Ana Solera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fafaf8;
+      --card: #ffffff;
+      --text: #2d2d2a;
+      --muted: #666;
+      --albero: #c5a059;
+      --line: #e8e2d4;
+      --shadow: 0 10px 30px rgba(0,0,0,0.08);
+      --radius: 18px;
+      --font-serif: 'Playfair Display', serif;
+      --font-sans: 'Lato', sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 20px 64px;
+    }
+
+    header {
+      padding: 20px 0;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .hero, .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+
+    h1, h2 {
+      font-family: var(--font-serif);
+      margin: 0 0 16px 0;
+      color: var(--text);
+    }
+
+    h1 { font-size: 34px; border-bottom: 2px solid var(--albero); display: inline-block; padding-bottom: 8px; margin-bottom: 24px; }
+    h2 { font-size: 24px; color: var(--text); }
+
+    p, li {
+      font-size: 16px;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      padding: 12px 24px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .btn-primary { background: var(--albero); color: white; }
+    .btn-secondary { background: #f3efe0; color: var(--text); }
+    .btn-ghost { background: white; color: var(--text); border-color: #d7d7d7; }
+    .btn-ghost:hover { background: #f9f9f9; }
+
+    ul { margin: 0 0 0 20px; padding: 0; }
+    ul li { margin-bottom: 8px; }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 700px) {
+      h1 { font-size: 28px; }
+      .hero, .card { padding: 24px; }
+      .actions { flex-direction: column; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    
+    <header>
+      <a href="index.html" class="btn btn-ghost">← Volver al inicio</a>
+    </header>
+
+    <section class="card hero">
+      <h1>Política de Privacidad</h1>
+      <p>
+        Tu privacidad es fundamental para nosotros. En este documento te explicamos cómo tratamos los datos que compartes con Ana Solera y cómo protegemos tu información en este entorno de Inteligencia Artificial.
+      </p>
+      <p class="muted">
+        <strong>Última actualización:</strong> 23/04/2026<br>
+        <strong>Responsable:</strong> Universidad de Cádiz (UCA) · <strong>Contacto:</strong> juanpedro.romerorodriguez@alum.uca.es
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>1. Responsable del Tratamiento</h2>
+      <p>
+        El responsable del tratamiento de tus datos es la <strong>Universidad de Cádiz (UCA)</strong>. Los datos recogidos a través de este asistente virtual se procesan exclusivamente para fines académicos, de investigación y para prestar el servicio de recomendación de maridajes solicitado por el usuario.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>2. ¿Qué datos recogemos?</h2>
+      <p>Ana Solera está diseñada para recoger la mínima información necesaria:</p>
+      <ul>
+        <li><strong>Contenido del Chat:</strong> Los mensajes y consultas que escribes para obtener recomendaciones de vino o comida.</li>
+        <li><strong>Datos Técnicos:</strong> Dirección IP, tipo de navegador e identificadores de sesión (con fines de seguridad y funcionamiento técnico).</li>
+        <li><strong>Datos de Analítica:</strong> Si lo consientes, información agregada sobre tu navegación (vía Google Analytics).</li>
+      </ul>
+      <p><em>Importante: Rogamos no facilitar datos personales sensibles (nombres completos, direcciones, teléfonos) dentro del chat.</em></p>
+    </section>
+
+    <section class="card">
+      <h2>3. Uso de la Inteligencia Artificial</h2>
+      <p>
+        Para ofrecerte recomendaciones personalizadas, tus consultas son procesadas por modelos de lenguaje de gran tamaño (LLM). 
+      </p>
+      <p>
+         Todo el procesamiento de Inteligencia Artificial se realiza
+    <strong>exclusivamente en infraestructura local (on-premise)</strong>
+    mediante <strong>Ollama</strong>, ejecutado en servidores controlados por
+    la Universidad de Cádiz. Tus mensajes <strong>no se transfieren a
+    proveedores externos</strong> (OpenAI, Anthropic, Google u otros), ni se utilizan para entrenar modelos de terceros. Esta arquitectura garantiza la soberanía de los datos y el cumplimiento estricto del Reglamento General de Protección de Datos (RGPD).
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>4. Finalidad y Conservación</h2>
+      <p>
+        Tus consultas se utilizan únicamente para generar la respuesta de la IA y para mejorar la precisión del sumiller virtual mediante análisis estadísticos agregados. 
+      </p>
+      <p>
+        Los registros de las conversaciones se conservan durante el tiempo estrictamente necesario para cumplir con los fines académicos del proyecto y, posteriormente, se procedería a su eliminación o anonimización completa.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>5. Tus Derechos (ARCO)</h2>
+      <p>
+        Tienes derecho a acceder a tus datos, rectificarlos, solicitar su supresión o limitar su tratamiento. Para ejercer estos derechos, puedes ponerte en contacto con el equipo del proyecto a través del correo <strong>web.ai@uca.es</strong> indicando como asunto "Derechos Privacidad Ana Solera".
+      </p>
+
+      <div class="actions">
+        <a href="index.html" class="btn btn-primary">Entendido, volver al Chat</a>
+        <a href="politica-cookies.html" class="btn btn-secondary">Ver Política de Cookies</a>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Ana Solera · Universidad de Cádiz · Proyecto de Maridaje Inteligente
+    </footer>
+  </main>
+
+</body>
+</html>

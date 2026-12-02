@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="icon" type="image/svg+xml" href="copa-sherry.svg" />
+
+  <title>Recetario | Ana Solera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fafaf8;
+      --card: #ffffff;
+      --text: #2d2d2a;
+      --muted: #666;
+      --albero: #c5a059;
+      --line: #e8e2d4;
+      --shadow: 0 8px 24px rgba(0,0,0,0.06);
+      --shadow-hover: 0 12px 32px rgba(197, 160, 89, 0.15);
+      --radius: 16px;
+      --font-serif: 'Playfair Display', serif;
+      --font-sans: 'Lato', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px 64px;
+    }
+
+    header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0;
+  flex-wrap: wrap;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--albero, #c5a059);
+}
+
+@media (max-width: 600px) {
+  header {
+    gap: 10px;
+  }
+  .header-right {
+    gap: 10px;
+  }
+  .brand-name {
+    font-size: 20px;
+  }
+}
+    .btn-back {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      padding: 5px 10px;
+      border: 1px solid #d7d7d7;
+      border-radius: 12px;
+      background: white;
+      transition: all 0.2s;
+    }
+
+    .btn-back:hover { background: #f0f0f0; }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 38px;
+      text-align: center;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .hero-subtitle {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 30px;
+      font-size: 18px;
+    }
+
+    
+    .filters-section {
+      margin-bottom: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .search-bar {
+      width: 90%;
+      max-width: 500px;
+      padding: 14px 20px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      font-size: 16px;
+      font-family: var(--font-sans);
+      outline: none;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      transition: border-color 0.2s;
+    }
+
+    .search-bar:focus {
+      border-color: var(--albero);
+    }
+
+    .wine-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .filter-btn {
+      background: white;
+      border: 1px solid var(--line);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--albero);
+      color: white;
+      border-color: var(--albero);
+    }
+    
+
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .recipe-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden; 
+    }
+
+    .recipe-card.hidden {
+      display: none;
+    }
+
+    .recipe-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--albero);
+    }
+
+    
+    .recipe-image {
+      width: 100%;
+      height: 200px; 
+      object-fit: cover; 
+      border-bottom: 1px solid var(--line);
+    }
+
+    
+    .card-content {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1; 
+    }
+
+    .wine-badge {
+      align-self: flex-start;
+      background: #fdfaf3;
+      color: var(--albero);
+      border: 1px solid var(--albero);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .recipe-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      margin: 0 0 8px 0;
+      line-height: 1.3;
+    }
+
+    .recipe-type {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 0 20px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .spacer { flex-grow: 1; }
+
+    .btn-ask {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--albero);
+      color: white;
+      text-decoration: none;
+      padding: 12px 0;
+      border-radius: 12px;
+      font-weight: 700;
+      margin-top: 20px;
+      transition: opacity 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    
+    .pagination-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 50px;
+    }
+
+    .page-btn {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .page-btn:hover {
+      background: #fdfaf3;
+      border-color: var(--albero);
+    }
+
+    .page-btn.active {
+      background: var(--albero);
+      color: white;
+      border-color: var(--albero);
+    }
+
+    .page-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .arrow-btn {
+      background: #fdfaf3;
+      border: none;
+      font-size: 20px;
+      color: var(--albero);
+    }
+
+    .btn-ask:hover { opacity: 0.9; }
+
+  
+  
+/* =========================================
+   SELECTOR DE IDIOMA
+   ========================================= */
+.lang-selector {
+  display: inline-flex;
+  align-items: center;
+  background: white;
+  border: 1.5px solid var(--line, #e8e2d4);
+  border-radius: 22px;
+  height: 38px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease;
+}
+
+.lang-selector:hover {
+  border-color: var(--albero, #c5a059);
+  box-shadow: 0 4px 12px rgba(197, 160, 89, 0.15);
+}
+
+.lang-selector:focus-within {
+  border-color: var(--albero, #c5a059);
+  box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.15);
+}
+
+#lang-select {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: var(--font-sans, 'Lato', sans-serif);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text, #2d2d2a);
+  cursor: pointer;
+  padding: 0 26px 0 14px;
+  height: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='%23c5a059'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 10px;
+  letter-spacing: 0.2px;
+}
+
+#lang-select option {
+  font-family: var(--font-sans, 'Lato', sans-serif);
+  font-size: 14px;
+  padding: 8px;
+  background: white;
+  color: var(--text, #2d2d2a);
+}
+
+@media (max-width: 480px) {
+  .lang-selector {
+    height: 36px;
+  }
+  #lang-select {
+    font-size: 13px;
+    padding: 0 24px 0 12px;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <header>
+  <a href="index.html" class="btn-back">← Volver</a>
+  <div class="header-right">
+    <div class="lang-selector">
+      <select id="lang-select" onchange="setLang(this.value)">
+        <option value="es">Español</option>
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="it">Italiano</option>
+        <option value="pt">Português</option>
+        <option value="nl">Nederlands</option>
+        <option value="sv">Svenska</option>
+        <option value="zh">中文</option>
+        <option value="ja">日本語</option>
+        <option value="pl">Polski</option>
+      </select>
+    </div>
+    <div class="brand-name">Ana Solera</div>
+  </div>
+</header>
+
+    <h1 class="hero-title">Recetario D.O. Jerez</h1>
+    <p class="hero-subtitle">Descubre nuestra selección de alta cocina. Encuentra tu plato y Ana Solera te guiará.</p>
+
+    <!-- ZONA DE FILTROS -->
+    <section class="filters-section">
+      <input type="text" id="searchInput" class="search-bar" placeholder="Buscar plato">
+      
+      <div class="wine-filters" id="wineFilters">
+        <button class="filter-btn active" data-vino="todos">Todos</button>
+        <button class="filter-btn" data-vino="manzanilla">Manzanilla</button>
+        <button class="filter-btn" data-vino="fino">Fino</button>
+        <button class="filter-btn" data-vino="amontillado">Amontillado</button>
+        <button class="filter-btn" data-vino="oloroso">Oloroso</button>
+        <button class="filter-btn" data-vino="palo cortado">Palo Cortado</button>
+        <button class="filter-btn" data-vino="pedro ximenez">Pedro Ximénez</button>
+        <button class="filter-btn" data-vino="cream">Cream / Pale Cream</button>
+        <button class="filter-btn" data-vino="moscatel">Moscatel</button>
+        <button class="filter-btn" data-vino="medium">Medium</button>
+      </div>
+    </section>
+
+    
+    <div class="recipe-grid" id="recipeGrid"></div>
+    <div id="pagination" class="pagination-container"></div>
+  </main>
+  <script src="recetario.js"></script>
+</body>
+</html>
