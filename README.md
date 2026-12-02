@@ -127,3 +127,24 @@ docker compose exec api python scripts/indexar.py
 ## Nota sobre los datos y propiedad intelectual
 
 Este repositorio contiene únicamente el código fuente, la arquitectura agéntica y la interfaz web del proyecto. Por motivos de derechos de autor, los documentos oficiales, fichas técnicas, fotografías y material editorial perteneciente al **Consejo Regulador de las Denominaciones de Origen "Jerez-Xérès-Sherry", "Manzanilla-Sanlúcar de Barrameda" y "Vinagre de Jerez"** no se redistribuyen en este repositorio.
+
+---
+
+## Vista previa de la interfaz
+
+<img width="422" height="826" alt="chat1" src="https://github.com/user-attachments/assets/3f29c01d-19eb-4cc3-aea5-33ac3dd3b740" />
+<img width="424" height="826" alt="chat2" src="https://github.com/user-attachments/assets/9be1a564-9fac-4e9f-b0b7-cf4823ad2793" />
+<img width="437" height="818" alt="anáforas" src="https://github.com/user-attachments/assets/40b5b8d7-159b-4d65-a236-d17cb27c5c9e" />
+
+
+### Catálogo y Recetario Dinámico
+
+<img width="430" height="827" alt="recetario" src="https://github.com/user-attachments/assets/109ab9a3-141a-41fc-86b3-38f054c5481d" />
+
+### Asistente Sumiller Multilingüe
+
+<img width="431" height="822" alt="idioma" src="https://github.com/user-attachments/assets/b500f54f-bf12-482d-940d-6e334191cd85" />
+<img width="431" height="822" alt="frances" src="https://github.com/user-attachments/assets/24582a95-3597-48bf-99d3-45d62ecde0a4" />
+
+
+
